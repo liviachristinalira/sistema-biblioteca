@@ -1,0 +1,50 @@
+{% extends 'biblioteca/base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Controle de Empréstimos</h2>
+    {% if pode_gerenciar %}
+        <a href="{% url 'criar_emprestimo' %}" class="btn btn-primary">+ Registrar Empréstimo</a>
+    {% endif %}
+</div>
+
+<table class="table table-bordered bg-white shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>Livro</th>
+            <th>Leitor</th>
+            <th>Data Retirada</th>
+            <th>Devolução Prevista</th>
+            <th>Situação</th>
+            {% if pode_gerenciar %}<th>Ação</th>{% endif %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for emp in emprestimos %}
+        <tr>
+            <td>{{ emp.livro.titulo }}</td>
+            <td>{{ emp.leitor.usuario.username }}</td>
+            <td>{{ emp.data_emprestimo|date:"d/m/Y" }}</td>
+            <td>{{ emp.data_devolucao_prevista|date:"d/m/Y" }}</td>
+            <td>
+                {% if emp.devolvido %}
+                    <span class="badge bg-secondary">Devolvido</span>
+                {% else %}
+                    <span class="badge bg-warning text-dark">Em Aberto</span>
+                {% endif %}
+            </td>
+            {% if pode_gerenciar %}
+            <td>
+                {% if not emp.devolvido %}
+                    <a href="{% url 'devolver_emprestimo' emp.pk %}" class="btn btn-sm btn-success">Registrar Devolução</a>
+                {% else %}
+                    —
+                {% endif %}
+            </td>
+            {% endif %}
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="text-center">Nenhum empréstimo registrado.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

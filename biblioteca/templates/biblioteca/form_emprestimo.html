@@ -1,0 +1,16 @@
+{% extends 'biblioteca/base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 card p-4 shadow-sm">
+        <h3 class="mb-3">Registrar Novo Empréstimo</h3>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-success">Confirmar Empréstimo</button>
+                <a href="{% url 'lista_emprestimos' %}" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

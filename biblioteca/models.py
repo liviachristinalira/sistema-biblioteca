@@ -34,6 +34,13 @@ class Emprestimo(models.Model):
     data_emprestimo = models.DateField(auto_now_add=True)
     data_devolucao_prevista = models.DateField()
     devolvido = models.BooleanField(default=False)
+    STATUS_CHOICES = (
+    ('pendente', 'Solicitado (Pendente)'),
+    ('aprovado', 'Em Aberto (Aprovado)'),
+    ('devolvido', 'Devolvido'),
+    ('recusado', 'Recusado'),
+)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='aprovado')
 
     def __str__(self):
         return f"{self.livro.titulo} -> {self.leitor.usuario.username}"

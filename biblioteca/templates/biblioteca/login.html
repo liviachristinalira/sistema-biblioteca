@@ -1,0 +1,15 @@
+<!-- templates/biblioteca/login.html -->
+{% extends 'biblioteca/base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5 card p-4 shadow-sm">
+        <h3 class="mb-3 text-center">Entrar no Sistema</h3>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary w-100">Entrar</button>
+        </form>
+        <p class="mt-3 text-center">Não possui conta? <a href="{% url 'registro' %}">Registre-se aqui</a></p>
+    </div>
+</div>
+{% endblock %}
